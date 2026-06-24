@@ -1,27 +1,43 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Simple Task Manager</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+<div class="container">
 
-<body>
+    <h1>📝 Daily Task Manager</h1>
+    <p class="subtitle">Organize your day efficiently</p>
 
-    <div class="container">
+    <p id="date"></p>
 
-        <h1>Task Manager</h1>
 
-        <div class="input-section">
-            <input type="text" id="taskInput" placeholder="Enter your task">
-            <button id="addBtn">Add Task</button>
-        </div>
+    <div class="input-section">
 
-        <ul id="taskList"></ul>
+        <input 
+        type="text" 
+        id="taskInput" 
+        placeholder="What do you need to do?">
+
+        <button id="addBtn">
+            Add
+        </button>
 
     </div>
 
 
-    <script src="script.js"></script>
+    <h3 id="count">
+        Total Tasks : 0
+    </h3>
 
-</body>
-</html>
+
+    <ul id="taskList">
+
+    </ul>
+
+
+    <p id="empty">
+        No tasks added yet 😊
+    </p>
+
+
+    <button id="clearBtn">
+        Clear All Tasks
+    </button>
+
+
+</div>

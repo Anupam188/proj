@@ -2,79 +2,135 @@ let input = document.getElementById("taskInput");
 let addBtn = document.getElementById("addBtn");
 let taskList = document.getElementById("taskList");
 
+let count = document.getElementById("count");
+let empty = document.getElementById("empty");
+let clearBtn = document.getElementById("clearBtn");
 
-// Add button click
+
+document.getElementById("date").innerHTML =
+new Date().toDateString();
+
+
 addBtn.addEventListener("click", addTask);
 
 
-// Enter key add
-input.addEventListener("keypress", function(event){
+input.addEventListener(
+"keypress",
+function(event){
 
-    if(event.key === "Enter"){
-        addTask();
-    }
+if(event.key==="Enter"){
+addTask();
+}
 
-});
+}
+);
 
 
 
 function addTask(){
 
-    let taskName = input.value;
 
+if(input.value===""){
 
-    if(taskName === ""){
-        alert("Enter a task");
-        return;
-    }
+alert("Please enter a task");
 
-
-    let li = document.createElement("li");
-
-
-    let span = document.createElement("span");
-    span.innerText = taskName;
-
-
-
-    let completeBtn = document.createElement("button");
-
-    completeBtn.innerText = "✓";
-
-    completeBtn.className = "complete";
-
-
-    completeBtn.onclick = function(){
-
-        span.classList.toggle("completed");
-
-    };
-
-
-
-    let deleteBtn = document.createElement("button");
-
-    deleteBtn.innerText = "Delete";
-
-    deleteBtn.className = "delete";
-
-
-    deleteBtn.onclick = function(){
-
-        li.remove();
-
-    };
-
-
-
-    li.appendChild(span);
-    li.appendChild(completeBtn);
-    li.appendChild(deleteBtn);
-
-
-    taskList.appendChild(li);
-
-
-    input.value = "";
+return;
 
 }
+
+
+
+let li=document.createElement("li");
+
+
+let span=document.createElement("span");
+
+span.innerHTML=input.value;
+
+
+
+let complete=document.createElement("button");
+
+complete.innerHTML="✓";
+
+complete.className="complete";
+
+
+complete.onclick=function(){
+
+span.classList.toggle("completed");
+
+};
+
+
+
+let del=document.createElement("button");
+
+del.innerHTML="Delete";
+
+del.className="delete";
+
+
+del.onclick=function(){
+
+li.remove();
+
+updateCount();
+
+};
+
+
+
+li.appendChild(span);
+
+li.appendChild(complete);
+
+li.appendChild(del);
+
+
+taskList.appendChild(li);
+
+
+input.value="";
+
+
+updateCount();
+
+
+}
+
+
+
+function updateCount(){
+
+
+let total=document.querySelectorAll("li").length;
+
+
+count.innerHTML =
+"Total Tasks : " + total;
+
+
+if(total===0){
+
+empty.style.display="block";
+
+}
+else{
+
+empty.style.display="none";
+
+}
+
+
+}
+
+
+
+clearBtn.onclick=function(){
+
+taskList.innerHTML="";
+
+updateCount();
+
+};
